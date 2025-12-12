@@ -10,21 +10,19 @@ public class Main {
         // to see how IntelliJ IDEA suggests fixing it.
 
         //Ejercicio1
-        //System.out.println(eDirectorio("/home/dam/pmdm/ADTarea1/directorioPrueba1","directorioPrueba1"));
-        //System.out.println(eDirectorio("directorioPrueba1"));
+    //    System.out.println(eDirectorio("/home/dam/pmdm/ADTarea1/directorioPrueba1", "directorioPrueba1"));
 
 //Ejericio2
-//System.out.println(eFicheiro("/home/dam/pmdm/ADTarea1/ficheiroPrueba.txt","ficheiroPrueba.txt"));
+      //  System.out.println(eFicheiro("/home/dam/pmdm/ADTarea1/ficheiroPrueba.txt", "ficheiroPrueba.txt"));
 
 //Ejericico3
 
-        // creaDirectorio("/home/dam/pmdm/ADTarea1/arquivosdir");
-        //creaDirectorio("/home/dam/pmdm/ADTarea1/arquivosdir/subdir");
+        creaDirectorio("/home/dam/pmdm/ADTarea1/arquivosdir");
+        creaDirectorio("/home/dam/pmdm/ADTarea1/arquivosdir/subdir");
 
 //Ejercicio 4
-        //  creaFicheiro("/home/dam/pmdm/ADTarea1/arquivosdir", "Products1.txt");
-        // creaFicheiro("/home/dam/pmdm/ADTarea1/arquivosdir/subdir", "Products2.txt");
-
+        creaFicheiro("/home/dam/pmdm/ADTarea1/arquivosdir", "ficheiroPrueba.txt");
+        creaFicheiro("/home/dam/pmdm/ADTarea1/arquivosdir/subdir", "Products2.txt");
 
 
 //Ejercicio 5
@@ -37,7 +35,7 @@ public class Main {
         //calculaLonxitude("/home/dam/pmdm/ADTarea1/arquivosdir","Products1.txt");
 //Ejercicio 7
         //  mLectura("/home/dam/pmdm/ADTarea1/","aasd");
-         //mLectura("/home/dam/pmdm/ADTarea1/arquivosdir","Products1.txt");
+        //mLectura("/home/dam/pmdm/ADTarea1/arquivosdir","Products1.txt");
 //Ejercicio 8
         // mEscritura("/home/dam/pmdm/ADTarea1/","aasd");
         //mEscritura("/home/dam/pmdm/ADTarea1/arquivosdir","Products1.txt");
@@ -45,12 +43,12 @@ public class Main {
 //Ejercicio 9
 
         //   borraFicheiro("/home/dam/pmdm/ADTarea1/","aasd");
-         // borraFicheiro("/home/dam/pmdm/ADTarea1/arquivosdir","Products1.txt");
-          borraFicheiro("/home/dam/pmdm/ADTarea1/arquivosdir/subdir", "Products2.txt");
+        // borraFicheiro("/home/dam/pmdm/ADTarea1/arquivosdir","Products1.txt");
+        borraFicheiro("/home/dam/pmdm/ADTarea1/arquivosdir/subdir", "Products2.txt");
 //Ejercicio 10
         //    borraDirectorio("/home/dam/pmdm/ADTarea1/directorioPrueba1");
-           borraDirectorio("/home/dam/pmdm/ADTarea1/arquivosdir/subdir");
-           borraDirectorio("/home/dam/pmdm/ADTarea1/arquivosdir");
+        borraDirectorio("/home/dam/pmdm/ADTarea1/arquivosdir/subdir");
+        borraDirectorio("/home/dam/pmdm/ADTarea1/arquivosdir");
 
 //Ejercicio 11
 
@@ -61,7 +59,7 @@ public class Main {
 
 
         //    recurFile("/home/dam/pmdm/ADTarea1/CarpetaPrueba1");
-            //recurFile("/home/dam/pmdm/ADTarea1/arquivosdir");
+        //recurFile("/home/dam/pmdm/ADTarea1/arquivosdir");
 
     }
 
@@ -70,7 +68,7 @@ public class Main {
     public static String eDirectorio(String direccion, String cadea) {
         File archivo = new File(direccion);
 
-        if (archivo.getPath().contains(cadea)) {
+        if (archivo.getPath().contains(cadea) && archivo.isDirectory()) {
 
             return "e directorio";
         } else {
@@ -81,8 +79,8 @@ public class Main {
     //ejercicio2
     public static String eFicheiro(String direccion, String cadea) {
         File archivo = new File(direccion);
-        if (archivo.getName().equals(cadea)) {
-            return " e focheiro";
+        if (archivo.getName().contains(cadea) && archivo.isFile()) {
+            return " e ficheiro";
         } else {
             return "non e ficheiro";
         }
@@ -156,7 +154,7 @@ public class Main {
 
     public static void calculaLonxitude(String dirName, String fileName) {
 
-        File arquivo = new File(dirName +"/"+ fileName);
+        File arquivo = new File(dirName + "/" + fileName);
         long lonxitudeArquivo = arquivo.length();
 
         System.out.printf("\n O arquivo pesa: %d Bytes", lonxitudeArquivo);
@@ -165,7 +163,7 @@ public class Main {
     //Ejercicio 7
     public static void mLectura(String dirName, String fileName) {
 
-        File arquivo = new File(dirName +"/"+ fileName);
+        File arquivo = new File(dirName + "/" + fileName);
 
         arquivo.setReadOnly();
     }
@@ -174,7 +172,7 @@ public class Main {
 
     public static void mEscritura(String dirName, String fileName) {
 
-        File arquivo = new File(dirName +"/"+ fileName);
+        File arquivo = new File(dirName + "/" + fileName);
 
 
         arquivo.setWritable(true, false);
@@ -185,12 +183,12 @@ public class Main {
     //Ejercicio 9
 
     public static void borraFicheiro(String dirName, String fileName) {
-        File arquivo = new File(dirName + "/"+ fileName);
+        File arquivo = new File(dirName + "/" + fileName);
 
         if (arquivo.isFile() && arquivo.exists()) {
             arquivo.delete();
         } else {
-            System.out.println("Nao esiste");
+            System.out.println("Non existe");
         }
 
     }
